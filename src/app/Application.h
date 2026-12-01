@@ -1,8 +1,7 @@
 #ifndef PHYMATH_SANDBOX_APPLICATION_H
 #define PHYMATH_SANDBOX_APPLICATION_H
 
-#include "Body.h"
-#include "World.h"
+#include "../world/World.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
@@ -13,20 +12,21 @@ using namespace sf;
 class Application final
 {
 private:
-    const String title = "Phymath-sandbox";
-    const int screenWidth = 3550;
-    const int screenHeight = 2440;
+    const String title        = "Phymath-sandbox";
+    const int    screenWidth  = 4000;
+    const int    screenHeight = 2500;
 
-    VideoMode mode;
+    VideoMode    mode;
     RenderWindow window;
-    Clock clock;
+    Clock        clock;
 
     float dt = 0.f;
 
     World world;
+
     void processEvents();
     void update();
-    void render();
+    void draw();
 
 public:
     Application();

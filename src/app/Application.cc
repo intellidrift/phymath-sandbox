@@ -1,19 +1,12 @@
 #include "Application.h"
-#include "Body.h"
-#include <iostream>
 
 Application::Application()
     : mode(Vector2u(screenWidth, screenHeight))
-    , window(mode, title, Style::Close)
+    , window(mode, title)
     , world(Vector2u(screenWidth, screenHeight))
 {
     window.setFramerateLimit(144);
     window.setVerticalSyncEnabled(true);
-
-    const Body box({2500, 1440}, {1000, 300}, 50);
-    world.addBody(std::move(make_unique<Body>(box)));
-    const Body box1({1000, 700}, {300, 1000}, 50);
-    world.addBody(std::move(make_unique<Body>(box1)));
 }
 
 void Application::run()
@@ -22,7 +15,7 @@ void Application::run()
         tick();
         processEvents();
         update();
-        render();
+        draw();
     }
 }
 
@@ -37,27 +30,25 @@ void Application::processEvents()
                 window.close();
             }
         }
-
         world.handleEvent(event);
     }
 }
 
 void Application::update()
 {
-    world.step(dt);
+    world.nextState(dt);
 }
 
-void Application::render()
+void Application::draw()
 {
-    window.clear(Color(50, 50, 50));
+    window.clear(Color::Cyan);
     world.render(window);
     window.display();
 }
 
 void Application::tick()
 {
-    dt = clock.restart().asSeconds();
-    if (dt > 0.1f) {
+    if (dt > 0.1f)
         dt = 0.1f;
-    }
+    dt = clock.restart().asSeconds();
 }

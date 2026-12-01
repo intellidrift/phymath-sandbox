@@ -1,3 +1,56 @@
 docs/need.md
 .idea
 cmake-build-debug
+
+# ── сборка ────────────────────────────────────────────────
+build/
+cmake-build-*/
+out/
+bin/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+CTestTestfile.cmake
+Testing/
+
+# ── артефакты компиляции ──────────────────────────────────
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.d
+*.gch
+*.pch
+
+# ── IDE ───────────────────────────────────────────────────
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user
+*.sln
+*.vcxproj*
+.cache/
+.clangd/
+
+# ── ОС ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── прочее ────────────────────────────────────────────────
+*.log
+*.swp
+*.tmp
+probe/*
