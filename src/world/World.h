@@ -10,19 +10,16 @@ class World
 private:
     vector<unique_ptr<CircleBody>> m_bodies;
     Vector2u                       m_bounds;
+    Font                           m_font;
+    Text                           m_text;
 
 public:
     explicit World(const Vector2u &bounds);
-
     ~World() = default;
-
     void resolveWindowBounds(CircleBody &ball);
-
-    void handleEvent(const optional<Event> &event);
-
-    void nextState(float dt);
-
-    void render(RenderWindow &window);
+    void handleEvent(const RenderWindow &window, const optional<Event> &event);
+    void update(float dt);
+    void render(RenderWindow &window, float dt);
 };
 
 using namespace std;

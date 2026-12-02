@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.3)
+cmake_minimum_required(VERSION 3.28)
 
 project(phymath_sandbox
         VERSION 0.2.0
@@ -6,25 +6,33 @@ project(phymath_sandbox
         LANGUAGES CXX
 )
 
-set(CMAKE_CXX_STANDARD          23)
+set(CMAKE_CXX_STANDARD          20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS        OFF) # -std=c++23, а не -std=gnu++23
+# set(CMAKE_CXX_EXTENSIONS        OFF) # -std=c++23, а не -std=gnu++23
 
 find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 
 set(PHYMATH_APP_SOURCES
-        src/main.cpp
-        src/Application.cpp
-        src/Application.h
-        src/Body.cpp
-        src/Body.h
-        src/World.cpp
-        src/World.h
+        src/main.cc
+        src/app/Application.cc
+        src/app/Application.h
+        src/world/World.cc
+        src/world/World.h
+        src/physics/CircleBody.cc
+        src/physics/CircleBody.h
 )
 
 add_executable(phymath_sandbox
         ${PHYMATH_APP_SOURCES}
 )
+
+add_executable(probe
+        probe/probe.cpp)
+
+add_custom_command(TARGET phymath_sandbox POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:phymath_sandbox>/assets)
 
 #target_include_directories(phymath_sandbox PRIVATE src)
 target_link_libraries(phymath_sandbox

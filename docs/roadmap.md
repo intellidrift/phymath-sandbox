@@ -1,7 +1,7 @@
 - Нужно столкновения кругов.
 - Нужна пауза.
 
-- Вывести текст
+- Гравитация
 - Возможность ввода текста.
 - Нужно окно набора текста замутить виджет
 - Требуется два условия (обьект выделен) (клавиша нажата введена)
@@ -19,12 +19,3 @@
   анимацию.
 - Волны Интерференция, стоячие волны, эффект Доплера, режим «фронт волны»
 
------------
-Для входа в высоконагруженный C++-бэкенд разумный набор:
-C++20, STL, smart pointers, move semantics
-CMake, vcpkg/Conan, Git, clang-format/clang-tidy
-Linux, Bash, Docker, базовый Kubernetes
-Сети: TCP/UDP, HTTP/2, TLS, gRPC, Protobuf
-Базы и очереди: PostgreSQL или ClickHouse, Redis, Kafka
-Наблюдаемость: Prometheus, Grafana, OpenTelemetry, логирование и трейсинг
-Производительность: perf, flame graphs, benchmarks, sanitizers

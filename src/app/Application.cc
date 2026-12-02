@@ -3,6 +3,7 @@
 Application::Application()
     : mode(Vector2u(screenWidth, screenHeight))
     , window(mode, title)
+    , font("font.ttf")
     , world(Vector2u(screenWidth, screenHeight))
 {
     window.setFramerateLimit(144);
@@ -30,19 +31,19 @@ void Application::processEvents()
                 window.close();
             }
         }
-        world.handleEvent(event);
+        world.handleEvent(window, event);
     }
 }
 
 void Application::update()
 {
-    world.nextState(dt);
+    world.update(dt);
 }
 
 void Application::draw()
 {
-    window.clear(Color::Cyan);
-    world.render(window);
+    window.clear(Color(50, 50, 50));
+    world.render(window, dt);
     window.display();
 }
 

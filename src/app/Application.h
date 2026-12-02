@@ -19,6 +19,7 @@ private:
     VideoMode    mode;
     RenderWindow window;
     Clock        clock;
+    Font         font;
 
     float dt = 0.f;
 
