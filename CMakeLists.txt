@@ -28,9 +28,6 @@ add_executable(phymath_sandbox
         ${PHYMATH_APP_SOURCES}
 )
 
-add_executable(probe
-        probe/probe.cpp)
-
 add_custom_command(TARGET phymath_sandbox POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_CURRENT_SOURCE_DIR}/assets
