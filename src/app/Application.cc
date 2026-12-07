@@ -31,13 +31,22 @@ void Application::processEvents()
                 window.close();
             }
         }
+        if (const auto *key = event->getIf<Event::KeyReleased>()) {
+            if (key->code == Keyboard::Key::Space) {
+                isPaused = !isPaused;
+            }
+
+        }
+
         world.handleEvent(window, event);
     }
 }
 
 void Application::update()
 {
-    world.update(dt);
+    if (!isPaused) {
+        world.update(dt);
+    }
 }
 
 void Application::draw()
@@ -49,7 +58,7 @@ void Application::draw()
 
 void Application::tick()
 {
-    if (dt > 0.1f)
-        dt = 0.1f;
+    // if (dt > 0.1f)
+    //     dt = 0.1f;
     dt = clock.restart().asSeconds();
 }

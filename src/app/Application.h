@@ -13,15 +13,16 @@ class Application final
 {
 private:
     const String title        = "Phymath-sandbox";
-    const int    screenWidth  = 4000;
-    const int    screenHeight = 2500;
+    const int    screenWidth  = 2000;
+    const int    screenHeight = 1000;
 
     VideoMode    mode;
     RenderWindow window;
     Clock        clock;
     Font         font;
 
-    float dt = 0.f;
+    float dt       = 0.f;
+    bool  isPaused = false;
 
     World world;
 

@@ -46,6 +46,11 @@ void CircleBody::update(const float dt)
     m_acceleration = {};
 }
 
+void CircleBody::draw(const RenderWindow &window) const
+{
+    draw(window)
+}
+
 CircleBody &CircleBody::operator=(const CircleBody &other)
 {
     if (this == &other) {
@@ -106,9 +111,4 @@ float CircleBody::getInvM() const
 void CircleBody::setInvM(const float value)
 {
     m_invM = value;
-}
-
-void CircleBody::draw(const RenderWindow &window) const
-{
-    draw(window);
 }

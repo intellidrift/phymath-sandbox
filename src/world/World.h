@@ -9,6 +9,7 @@ class World
 {
 private:
     vector<unique_ptr<CircleBody>> m_bodies;
+    vector<unique_ptr<Text>>       m_texts;
     Vector2u                       m_bounds;
     Font                           m_font;
     Text                           m_text;

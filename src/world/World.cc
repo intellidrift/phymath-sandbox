@@ -13,9 +13,9 @@ World::World(const Vector2u &bounds)
     , m_font(Font("font.ttf"))
     , m_text(m_font)
 {
-    CircleBody ball1({200, 200}, {3, 5});
-    CircleBody ball2({500, 200}, {2, 5});
-    CircleBody ball3({1000, 1000}, {0, 0});
+    CircleBody ball1({100, 100}, {3.5255f, 5.5235f});
+    CircleBody ball2({200, 200}, {2.532f, 5.525f});
+    CircleBody ball3({300, 300}, {0, 0});
 
     m_bodies.push_back(make_unique<CircleBody>(ball1));
     m_bodies.push_back(make_unique<CircleBody>(ball2));
@@ -46,25 +46,34 @@ void World::update(const float dt)
 
 void World::resolveWindowBounds(CircleBody &body)
 {
-    const Vector2f pos = body.getPosition();
-    const float    r   = body.getRadius();
+    const Vector2f  pos    = body.getPosition();
+    const float     r      = body.getRadius();
+    constexpr float offset = 5;
 
-    if (constexpr float offset = 5; m_bounds.y - offset < pos.y + r || pos.y - r < offset) {
+    if (m_bounds.y - offset < pos.y + r) {
         body.setVelocity({body.getVelocity().x, -body.getVelocity().y});
-        body.setPosition({body.getPosition().x, body.getPosition().y});
+        // body.setPosition({body.getPosition().x, body.getPosition().y});
 
-    } else if (m_bounds.x - offset < pos.x + r || pos.x < offset) {
+    } else if (pos.y - r < offset) {
+        body.setVelocity({body.getVelocity().x, -body.getVelocity().y});
+        // body.setPosition({body.getPosition().x, body.getPosition().y});
+
+    } else if (m_bounds.x - offset < pos.x + r) {
         body.setVelocity({-body.getVelocity().x, body.getVelocity().y});
-        body.setPosition({body.getPosition().x - offset, body.getPosition().y});
+        // body.setPosition({body.getPosition().x - offset, body.getPosition().y});
+
+    } else if (pos.x - r < offset) {
+        body.setVelocity({-body.getVelocity().x, body.getVelocity().y});
+        // body.setPosition({body.getPosition().x - offset, body.getPosition().y});
     }
 }
 
-void World::render(RenderWindow &window, float dt)
+void World::render(RenderWindow &window, const float dt)
 {
-    const float dtFreq = 1.f / dt;
-    const String str = to_wstring(dtFreq);
-    m_text.setString(str);
+    const float  dtFreq = 1.f / dt;
+    const String str    = to_wstring(dtFreq);
 
+    m_text.setString(str);
     for (auto &ball : m_bodies) {
         window.draw(*ball);
     }

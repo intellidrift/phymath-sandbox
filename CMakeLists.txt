@@ -20,6 +20,8 @@ set(PHYMATH_APP_SOURCES
         src/world/World.h
         src/physics/CircleBody.cc
         src/physics/CircleBody.h
+        src/ui/TextField.cc
+        src/ui/TextField.h
 )
 
 add_executable(phymath_sandbox
