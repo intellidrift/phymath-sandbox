@@ -19,7 +19,7 @@ public:
     CircleBody &&operator=(CircleBody &&other) = delete;
     ~CircleBody() override                     = default;
 
-    void handleEvent(const optional<Event> &event);
+    void handleEvent(const optional<Event> &event) const;
     void update(float dt);
 
     CircleShape getShape() const;

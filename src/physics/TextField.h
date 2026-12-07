@@ -11,7 +11,6 @@ using namespace sf;
 
 class TextField
 {
-private:
     Font           m_font;
     Text           m_text;
     RectangleShape m_rect;
@@ -19,12 +18,12 @@ private:
     bool           m_selected;
 
 public:
-    TextField(const Font &font);
+    explicit TextField(const Font &font);
     ~TextField() = default;
 
     void handleEvent(const optional<Event> &event);
     void update(float dt);
-    void draw(RenderWindow &window);
-    bool isSelected();
+    void draw(RenderWindow &window) const;
+    bool isSelected() const;
 };
 #endif //PHYMATH_SANDBOX_TEXTFIELD_H

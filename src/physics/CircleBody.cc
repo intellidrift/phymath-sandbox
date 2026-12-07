@@ -6,7 +6,7 @@ using namespace std;
 CircleBody::CircleBody(
     const Vector2f &position, const Vector2f &velocity, const float radius, const float mass)
     : m_velocity(velocity)
-    , m_acceleration({})
+    , m_acceleration({0.f, 0.f})
     , m_mass(mass)
     , m_invM(mass > 0 ? 1 / mass : 0)
 {
@@ -14,14 +14,12 @@ CircleBody::CircleBody(
     setRadius(radius);
     setOrigin({radius, radius});
     setFillColor(Color::Red);
-    setOutlineThickness(2.f);
-    setOutlineColor(Color::White);
 }
 
 CircleBody::CircleBody(const CircleBody &other)
     : m_shape(other.getShape())
     , m_velocity(other.getVelocity())
-    , m_acceleration({})
+    , m_acceleration({0.f, 0.f})
     , m_mass(other.getMass())
     , m_invM(other.getMass() > 0 ? 1 / other.getMass() : 0)
 {
@@ -29,26 +27,6 @@ CircleBody::CircleBody(const CircleBody &other)
     setRadius(other.getRadius());
     setOrigin({other.getRadius(), other.getRadius()});
     setFillColor(Color::Yellow);
-    setOutlineThickness(2.f);
-    setOutlineColor(Color::White);
-}
-
-void CircleBody::handleEvent(const optional<Event> &event)
-{
-    cout << "handling event circle body" << endl;
-}
-
-void CircleBody::update(const float dt)
-{
-    m_velocity += m_acceleration * dt;
-
-    setPosition(getPosition() + getVelocity());
-    m_acceleration = {};
-}
-
-void CircleBody::draw(const RenderWindow &window) const
-{
-    draw(window);
 }
 
 CircleBody &CircleBody::operator=(const CircleBody &other)
@@ -62,6 +40,23 @@ CircleBody &CircleBody::operator=(const CircleBody &other)
     m_mass         = other.getMass();
     m_invM         = other.getMass() > 0 ? 1 / other.getMass() : 0;
     return *this;
+}
+
+void CircleBody::handleEvent(const optional<Event> &event) const
+{
+    // cout << "handling event circle body" << endl;
+}
+
+void CircleBody::update(const float dt)
+{
+    m_velocity += m_acceleration * dt;
+    setPosition(getPosition() + getVelocity());
+    m_acceleration = {};
+}
+
+void CircleBody::draw(const RenderWindow &window) const
+{
+    draw(window);
 }
 
 CircleShape CircleBody::getShape() const

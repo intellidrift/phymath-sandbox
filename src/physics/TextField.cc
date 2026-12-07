@@ -6,10 +6,10 @@
 #include <iostream>
 
 TextField::TextField(const Font &font)
-    : m_font("font.ttf")
+    : m_font(font)
     , m_text(m_font)
     , m_rect({500, 500})
-    , m_textBuffer("")
+    , m_textBuffer("type...")
     , m_selected(false)
 {
     m_rect.setSize({340, 50});
@@ -32,8 +32,10 @@ void TextField::handleEvent(const optional<Event> &event)
     }
     if (const auto *keyPressed = event->getIf<Event::KeyPressed>()) {
         if (keyPressed->code == Keyboard::Key::Backspace) {
-            m_textBuffer.pop_back();
-            m_text.setString(m_textBuffer);
+            if (!m_textBuffer.empty()) {
+                m_textBuffer.pop_back();
+                m_text.setString(m_textBuffer);
+            }
         }
     }
 }
@@ -43,13 +45,13 @@ void TextField::update(float dt)
     // m_text.setString(m_textBuffer);
 }
 
-void TextField::draw(RenderWindow &window)
+void TextField::draw(RenderWindow &window) const
 {
     window.draw(m_rect);
     window.draw(m_text);
 }
 
-bool TextField::isSelected()
+bool TextField::isSelected() const
 {
     return m_selected;
 }

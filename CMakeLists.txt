@@ -8,20 +8,20 @@ project(phymath_sandbox
 
 set(CMAKE_CXX_STANDARD          20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-# set(CMAKE_CXX_EXTENSIONS        OFF) # -std=c++23, а не -std=gnu++23
+set(CMAKE_CXX_EXTENSIONS        OFF) # -std=c++23, а не -std=gnu++23
 
 find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 
 set(PHYMATH_APP_SOURCES
         src/main.cc
-        src/app/Application.cc
-        src/app/Application.h
+        src/app/App.cc
+        src/app/App.h
         src/world/World.cc
         src/world/World.h
         src/physics/CircleBody.cc
         src/physics/CircleBody.h
-        src/ui/TextField.cc
-        src/ui/TextField.h
+        src/physics/TextField.cc
+        src/physics/TextField.h
 )
 
 add_executable(phymath_sandbox

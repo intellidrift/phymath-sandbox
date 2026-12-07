@@ -5,17 +5,13 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
+#include <random>
 
 using namespace std;
 using namespace sf;
 
-class Application final
+class App final
 {
-private:
-    const String title        = "Phymath-sandbox";
-    const int    screenWidth  = 2000;
-    const int    screenHeight = 1000;
-
     VideoMode    mode;
     RenderWindow window;
     Clock        clock;
@@ -31,10 +27,17 @@ private:
     void draw();
 
 public:
-    Application();
-    ~Application() = default;
-    void run();
-    void tick();
+    App();
+    ~App() = default;
+    void         run();
+    void         tick();
+
+    static float randFloat(float min, float max);
+
+    static const string title;
+    static const string fontPath;
+    static const int    screenWidth;
+    static const int    screenHeight;
 };
 
 #endif //PHYMATH_SANDBOX_APPLICATION_H

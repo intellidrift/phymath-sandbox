@@ -1,16 +1,22 @@
-#include "Application.h"
+#include "App.h"
 
-Application::Application()
+const int App::screenWidth  = 2000;
+const int App::screenHeight = 1000;
+
+const string App::title     = "Phymath-sandbox";
+const string App::fontPath  = "font.ttf";
+
+App::App()
     : mode(Vector2u(screenWidth, screenHeight))
     , window(mode, title)
-    , font("font.ttf")
+    , font(fontPath)
     , world(Vector2u(screenWidth, screenHeight))
 {
     window.setFramerateLimit(144);
     window.setVerticalSyncEnabled(true);
 }
 
-void Application::run()
+void App::run()
 {
     while (window.isOpen()) {
         tick();
@@ -20,7 +26,7 @@ void Application::run()
     }
 }
 
-void Application::processEvents()
+void App::processEvents()
 {
     while (const optional<Event> event = window.pollEvent()) {
         if (event->is<Event::Closed>()) {
@@ -35,30 +41,35 @@ void Application::processEvents()
             if (key->code == Keyboard::Key::Space) {
                 isPaused = !isPaused;
             }
-
         }
 
         world.handleEvent(window, event);
     }
 }
 
-void Application::update()
+void App::update()
 {
     if (!isPaused) {
         world.update(dt);
     }
 }
 
-void Application::draw()
+void App::draw()
 {
-    window.clear(Color(50, 50, 50));
     world.render(window, dt);
-    window.display();
 }
 
-void Application::tick()
+float App::randFloat(const float min, const float max)
 {
+    static std::random_device             rd;
+    static std::mt19937                   gen(rd());
+    static std::uniform_real_distribution dist(min, max);
+    return dist(gen);
+}
+
+void App::tick()
+{
+    dt = clock.restart().asSeconds();
     if (dt > 0.1f)
         dt = 0.1f;
-    dt = clock.restart().asSeconds();
 }
