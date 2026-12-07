@@ -48,7 +48,7 @@ void CircleBody::update(const float dt)
 
 void CircleBody::draw(const RenderWindow &window) const
 {
-    draw(window)
+    draw(window);
 }
 
 CircleBody &CircleBody::operator=(const CircleBody &other)

@@ -58,7 +58,7 @@ void Application::draw()
 
 void Application::tick()
 {
-    // if (dt > 0.1f)
-    //     dt = 0.1f;
+    if (dt > 0.1f)
+        dt = 0.1f;
     dt = clock.restart().asSeconds();
 }

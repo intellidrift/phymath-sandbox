@@ -2,6 +2,7 @@
 #define PHYMATH_SANDBOX_WORLD_H
 
 #include "../physics/CircleBody.h"
+#include "../ui/TextField.h"
 #include <memory>
 #include <vector>
 
@@ -14,15 +15,15 @@ private:
     Font                           m_font;
     Text                           m_text;
 
+    TextField m_textField;
+
 public:
     explicit World(const Vector2u &bounds);
     ~World() = default;
-    void resolveWindowBounds(CircleBody &ball);
+    void resolveWindowBounds(CircleBody &body);
     void handleEvent(const RenderWindow &window, const optional<Event> &event);
     void update(float dt);
     void render(RenderWindow &window, float dt);
 };
-
-using namespace std;
 
 #endif //PHYMATH_SANDBOX_WORLD_H
