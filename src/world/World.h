@@ -11,11 +11,12 @@ class World
     vector<unique_ptr<CircleShape>> m_shapes;
     vector<unique_ptr<Text>>        m_texts;
     vector<unique_ptr<CircleBody>>  m_bodies;
-    Vector2u                        m_bounds;
-    Font                            m_font;
-    Text                            m_text;
-    TextField                       m_textField;
-    View                            m_view;
+
+    Vector2u  m_bounds;
+    Font      m_font;
+    Text      m_text;
+    TextField m_textField;
+    View      m_view;
 
 public:
     explicit World(const Vector2u &bounds);

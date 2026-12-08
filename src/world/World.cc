@@ -60,6 +60,7 @@ void World::resolveWindowBounds(CircleBody &body) const
         body.setVelocity({-body.getVelocity().x, body.getVelocity().y});
     }
 }
+
 void World::resolveCollision(CircleBody &a, CircleBody &b) const
 {
     const Vector2f diff = b.getPosition() - a.getPosition();
