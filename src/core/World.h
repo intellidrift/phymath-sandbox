@@ -8,13 +8,15 @@
 
 class World
 {
-    unordered_map<string, unique_ptr<Text>> m_texts;
-    vector<unique_ptr<CircleBody>>          m_bodies;
+    vector<unique_ptr<Text>>       m_texts;
+    vector<unique_ptr<CircleBody>> m_bodies;
 
     Vector2u  m_bounds;
     Font      m_font;
     TextField m_textField;
     View      m_view;
+
+    RectangleShape m_cannon;
 
 public:
     explicit World(const Vector2u &bounds);
@@ -26,7 +28,7 @@ public:
 
     void handleEvent(const RenderWindow &window, const optional<Event> &event);
     void update(float dt);
-    void render(RenderWindow &window, float dt) const;
+    void render(RenderWindow &window, float dt);
     // Clocks
     // Mouse
     // Lines
