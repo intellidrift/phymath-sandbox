@@ -1,11 +1,14 @@
 #include "CircleBody.h"
+
+#include <complex>
 #include <iostream>
 
 using namespace std;
 
 CircleBody::CircleBody(
     const Vector2f &position, const Vector2f &velocity, const float radius, const float mass)
-    : m_velocity(velocity)
+    : m_line(RectangleShape({20, 20}))
+    , m_velocity(velocity)
     , m_acceleration({0.f, 0.f})
     , m_mass(mass)
     , m_invM(mass > 0 ? 1 / mass : 0)
@@ -14,32 +17,6 @@ CircleBody::CircleBody(
     setRadius(radius);
     setOrigin({radius, radius});
     setFillColor(Color::Red);
-}
-
-CircleBody::CircleBody(const CircleBody &other)
-    : m_shape(other.getShape())
-    , m_velocity(other.getVelocity())
-    , m_acceleration({0.f, 0.f})
-    , m_mass(other.getMass())
-    , m_invM(other.getMass() > 0 ? 1 / other.getMass() : 0)
-{
-    setPosition(other.getPosition());
-    setRadius(other.getRadius());
-    setOrigin({other.getRadius(), other.getRadius()});
-    setFillColor(Color::Yellow);
-}
-
-CircleBody &CircleBody::operator=(const CircleBody &other)
-{
-    if (this == &other) {
-        return *this;
-    }
-    m_shape        = other.getShape();
-    m_velocity     = other.getVelocity();
-    m_acceleration = {};
-    m_mass         = other.getMass();
-    m_invM         = other.getMass() > 0 ? 1 / other.getMass() : 0;
-    return *this;
 }
 
 void CircleBody::handleEvent(const optional<Event> &event) const
@@ -54,19 +31,25 @@ void CircleBody::update(const float dt)
     m_acceleration = {};
 }
 
-void CircleBody::draw(const RenderWindow &window) const
+RectangleShape CircleBody::createLine(
+    const Vector2f from, const Vector2f to, const float thickness)
 {
-    draw(window);
-}
+    const Vector2f delta  = to - from;
+    const float    length = sqrt(delta.x * delta.x + delta.y * delta.y);
 
-CircleShape CircleBody::getShape() const
-{
-    return m_shape;
+    m_line.setSize({length, thickness});
+    m_line.setOrigin({0, thickness / 2.f});
+    m_line.setPosition(from);
+    m_line.setRotation(radians(atan2(delta.y, delta.x)));
+    m_line.setFillColor(Color::Blue);
+    return m_line;
 }
-
-void CircleBody::setShape(const CircleShape &value)
+void CircleBody::draw(RenderWindow &window)
 {
-    this->m_shape = value;
+    createLine(getPosition(), {getPosition().x + getRadius(), getPosition().y});
+    window.draw(*this);
+    m_line.setPosition(getPosition());
+    window.draw(m_line);
 }
 
 Vector2f CircleBody::getVelocity() const

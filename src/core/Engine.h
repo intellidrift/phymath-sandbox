@@ -1,7 +1,7 @@
 #ifndef PHYMATH_SANDBOX_APPLICATION_H
 #define PHYMATH_SANDBOX_APPLICATION_H
 
-#include "../world/World.h"
+#include "World.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Window.hpp>
@@ -10,7 +10,7 @@
 using namespace std;
 using namespace sf;
 
-class App final
+class Engine final
 {
     VideoMode    mode;
     RenderWindow window;
@@ -23,15 +23,11 @@ class App final
     World world;
 
     void processEvents();
-    void update();
-    void draw();
 
 public:
-    App();
-    ~App() = default;
+    Engine();
+    ~Engine() = default;
     void         run();
-    void         tick();
-
     static float randFloat(float min, float max);
 
     static const string title;

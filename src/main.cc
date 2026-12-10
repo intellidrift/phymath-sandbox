@@ -1,11 +1,11 @@
-#include "app/App.h"
+#include "core/Engine.h"
 #include <iostream>
 
 int main(const int argc, char **argv)
 {
     (void) argc;
     (void) argv;
-    App app;
+    Engine app;
     app.run();
     return 0;
 }

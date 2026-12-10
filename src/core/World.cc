@@ -1,21 +1,19 @@
 #include "World.h"
 
-#include "../app/App.h"
-#include <iostream>
-#include <memory>
-
 #include "../physics/CircleBody.h"
+#include "Engine.h"
+#include <memory>
 
 using namespace std;
 using namespace sf;
 
 World::World(const Vector2u &bounds)
     : m_bounds(bounds)
-    , m_font(Font(App::fontPath))
-    , m_text(m_font)
+    , m_font(Font(Engine::fontPath))
     , m_textField(m_font)
 {
 
+    // NOTE: хранить чиселки в файле. А потом загружать.
     CircleBody ball1({100, 100}, {3.5255f, 5.5235f}, 25);
     CircleBody ball2({200, 200}, {2.532f, 5.525f}, 20);
     CircleBody ball3({300, 300}, {4.35f, 1.5235}, 30);
@@ -68,14 +66,16 @@ void World::resolveCollision(CircleBody &a, CircleBody &b) const
     const float rSum = a.getRadius() + b.getRadius();
     const float totalMass = a.getMass() + b.getMass();
 
+
+    // Вдолбление в друг друга.
     if (dist >= rSum)
         return;
 
     const float penetration = rSum - dist;
     const Vector2f normal = (dist > 0.0001f) ? (diff / dist) : Vector2f(1.f, 0.f);
 
-    // a.setPosition(-normal * penetration * (b.getMass() / totalMass));
-    // b.setPosition(normal * penetration * (a.getMass() / totalMass));
+    a.setPosition(a.getPosition() - normal * penetration * (b.getMass() / totalMass));
+    b.setPosition(b.getPosition() + normal * penetration * (a.getMass() / totalMass));
 
     const Vector2f relVec = b.getVelocity() - a.getVelocity();
     const float velAlongNormal = relVec.dot(normal);
@@ -95,23 +95,25 @@ void World::resolveCollision(CircleBody &a, CircleBody &b) const
     b.setVelocity(b.getVelocity() + impulse / b.getMass());
 }
 
-void World::render(RenderWindow &window, const float dt)
+void World::render(RenderWindow &window, const float dt) const
 {
     window.clear(Color(50, 50, 50));
 
-    m_textField.draw(window);
-    for (auto &ball : m_bodies) {
-        window.draw(*ball);
-        for (auto &ball1 : m_bodies) {
-            resolveCollision(*ball, *ball1);
+    for (auto &a : m_bodies) {
+        a->draw(window);
+        for (auto &b : m_bodies) {
+            if (a == b) {
+                continue;
+            }
+            resolveCollision(*a, *b);
         }
     }
-
+    m_textField.draw(window);
 
     const float  dtFreq = 1.f / dt;
     const String str    = to_wstring(dtFreq);
-    m_text.setString(str);
-    window.draw(m_text);
+    // m_text.setString(str);
+    // window.draw(m_text);
 
     window.display();
 }

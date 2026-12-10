@@ -14,10 +14,10 @@ find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 
 set(PHYMATH_APP_SOURCES
         src/main.cc
-        src/app/App.cc
-        src/app/App.h
-        src/world/World.cc
-        src/world/World.h
+        src/core/Engine.cc
+        src/core/Engine.h
+        src/core/World.cc
+        src/core/World.h
         src/physics/CircleBody.cc
         src/physics/CircleBody.h
         src/physics/TextField.cc

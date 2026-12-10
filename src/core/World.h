@@ -8,13 +8,11 @@
 
 class World
 {
-    vector<unique_ptr<CircleShape>> m_shapes;
-    vector<unique_ptr<Text>>        m_texts;
-    vector<unique_ptr<CircleBody>>  m_bodies;
+    unordered_map<string, unique_ptr<Text>> m_texts;
+    vector<unique_ptr<CircleBody>>          m_bodies;
 
     Vector2u  m_bounds;
     Font      m_font;
-    Text      m_text;
     TextField m_textField;
     View      m_view;
 
@@ -22,11 +20,16 @@ public:
     explicit World(const Vector2u &bounds);
     ~World() = default;
 
+    // TODO: Нужен свой класс для обработки сиего флака.
     void resolveWindowBounds(CircleBody &body) const;
     void resolveCollision(CircleBody &a, CircleBody &b) const;
+
     void handleEvent(const RenderWindow &window, const optional<Event> &event);
     void update(float dt);
-    void render(RenderWindow &window, float dt);
+    void render(RenderWindow &window, float dt) const;
+    // Clocks
+    // Mouse
+    // Lines
 };
 
 #endif //PHYMATH_SANDBOX_WORLD_H
