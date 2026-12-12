@@ -1,6 +1,7 @@
 #ifndef PHYMATH_SANDBOX_CIRCLEBODY_H
 #define PHYMATH_SANDBOX_CIRCLEBODY_H
 
+#include "LineBody.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/CircleShape.hpp>
 #include <SFML/Window/Event.hpp>
@@ -15,7 +16,7 @@ public:
         const Vector2f &position, const Vector2f &velocity, float radius = 30, float mass = 10);
     ~CircleBody() override = default;
 
-    void handleEvent(const optional<Event> &event) const;
+    void handleEvent(const RenderWindow &window, const optional<Event> &event) const;
     void update(float dt);
 
     Vector2f getVelocity() const;
@@ -26,16 +27,17 @@ public:
     void     setMass(float value);
     float    getInvM() const;
     void     setInvM(float value);
+    bool contains(const Vector2f &point) const;
 
-    RectangleShape createLine(Vector2f from, Vector2f to, float thickness = 4);
-    void draw(RenderWindow &window);
+    void draw(RenderWindow &window) const;
+
 private:
-
-    RectangleShape       m_line;
-    Vector2f             m_velocity;
-    Vector2f             m_acceleration;
-    float                m_mass;
-    float                m_invM;
+    LineBody m_line;
+    Vector2f m_velocity;
+    Vector2f m_acceleration;
+    float    m_mass;
+    float    m_invM;
+    Vector2f m_gravity;
 };
 
 #endif //PHYMATH_SANDBOX_CIRCLEBODY_H

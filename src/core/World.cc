@@ -1,6 +1,6 @@
 #include "World.h"
 
-#include "../physics/CircleBody.h"
+#include "../entity/CircleBody.h"
 #include "Engine.h"
 #include <memory>
 
@@ -15,19 +15,14 @@ World::World(const Vector2u &bounds)
 {
 
     // NOTE: хранить чиселки в файле. А потом загружать.
-    CircleBody ball1({100, 100}, {3.5255f, 5.5235f}, 25);
-    CircleBody ball2({200, 200}, {2.532f, 5.525f}, 20);
-    CircleBody ball3({300, 300}, {4.35f, 1.5235}, 30);
+    CircleBody ball1({100, 100}, {300, 50}, 25);
+    CircleBody ball2({200, 200}, {200, 400}, 20);
+    CircleBody ball3({300, 300}, {435, 152}, 30);
 
     m_bodies.push_back(make_unique<CircleBody>(ball1));
     m_bodies.push_back(make_unique<CircleBody>(ball2));
     m_bodies.push_back(make_unique<CircleBody>(ball3));
 
-    Text debugInfo(m_font);
-    debugInfo.setPosition({10, 10});
-    debugInfo.setCharacterSize(16);
-
-    m_texts.push_back(make_unique<Text>(debugInfo));
 }
 
 void World::handleEvent(const RenderWindow &window, const optional<Event> &event)
@@ -47,6 +42,42 @@ void World::update(const float dt)
         body->update(dt);
         resolveWindowBounds(*body);
     }
+}
+
+void World::render(RenderWindow &window, const float dt)
+{
+    const float dtFrequency = 1.f / dt;
+    const auto mousePos = window.mapPixelToCoords(Mouse::getPosition(window));
+
+    window.clear(Color(50, 50, 50));
+
+    for (auto &a : m_bodies) {
+        a->draw(window);
+        for (auto &b : m_bodies) {
+            if (a == b) {
+                continue;
+            }
+            resolveCollision(*a, *b);
+        }
+    }
+    m_textField.draw(window);
+
+    const float angle = atan2(-mousePos.y, mousePos.x) * 180 / 3.1415;
+    m_cannon.setPosition({1000, 900});
+    m_cannon.setFillColor(Color::Yellow);
+    m_cannon.setOrigin({m_cannon.getSize().x / 2, m_cannon.getSize().y / 2});
+
+    m_cannon.setRotation(radians(angle));
+    window.draw(m_cannon);
+
+    for (auto &text : m_texts) {
+        window.draw(*text);
+        string infoText = "FPS: " + to_string(dtFrequency) + "\n" + "MousePos: " + "x: "
+                          + to_string(mousePos.x) + " y:" + to_string(mousePos.y);
+        text->setString(infoText);
+    }
+
+    window.display();
 }
 
 void World::resolveWindowBounds(CircleBody &body) const
@@ -73,7 +104,6 @@ void World::resolveCollision(CircleBody &a, CircleBody &b) const
     const float    rSum      = a.getRadius() + b.getRadius();
     const float    totalMass = a.getMass() + b.getMass();
 
-    // Вдолбление в друг друга.
     if (dist >= rSum)
         return;
 
@@ -91,50 +121,12 @@ void World::resolveCollision(CircleBody &a, CircleBody &b) const
     constexpr float restitution  = 0.5;
 
     // Аккумулируем с учетом упругости.
-    float j                      = -(restitution + 1.0f) * velAlongNormal;
-    // Аккумулируем с учетом масс.
-    j                           /= (1.0 / a.getMass() + 1.0 / b.getMass());
+    float j = -(restitution + 1.0f) * velAlongNormal;
+    j  /= (1.0 / a.getMass() + 1.0 / b.getMass());
 
     // Нормализуем...
-    const Vector2f impulse       = j * normal;
+    const Vector2f impulse = j * normal;
 
     a.setVelocity(a.getVelocity() - impulse / a.getMass());
     b.setVelocity(b.getVelocity() + impulse / b.getMass());
-}
-
-void World::render(RenderWindow &window, const float dt)
-{
-    const float dtFrequency = 1.f / dt;
-    const auto mousePos = static_cast<Vector2f>(Mouse::getPosition(window));
-
-    window.clear(Color(50, 50, 50));
-
-
-    for (auto &a : m_bodies) {
-        a->draw(window);
-        for (auto &b : m_bodies) {
-            if (a == b) {
-                continue;
-            }
-            resolveCollision(*a, *b);
-        }
-    }
-    m_textField.draw(window);
-
-    const float angle = -atan2(mousePos.y, mousePos.x) * 180 / 3.1415;
-    m_cannon.setPosition({1000, 900});
-    m_cannon.setFillColor(Color::Yellow);
-    m_cannon.setOrigin({m_cannon.getSize().x / 2, m_cannon.getSize().y / 2});
-
-    m_cannon.setRotation(radians(angle));
-    window.draw(m_cannon);
-
-    for (auto &text : m_texts) {
-        window.draw(*text);
-        string infoText = "FPS: " + to_string(dtFrequency) + "\n" + "MousePos: " + "x: "
-                          + to_string(mousePos.x) + " y:" + to_string(mousePos.y);
-        text->setString(infoText);
-    }
-
-    window.display();
 }

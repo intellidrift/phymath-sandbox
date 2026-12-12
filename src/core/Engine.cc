@@ -46,6 +46,7 @@ void Engine::processEvents()
     }
 }
 
+// NOTE: Utils
 float Engine::randFloat(const float min, const float max)
 {
     random_device             rd;
@@ -54,3 +55,5 @@ float Engine::randFloat(const float min, const float max)
 
     return dist(gen);
 }
+
+

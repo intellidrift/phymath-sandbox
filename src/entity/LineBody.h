@@ -1,19 +1,20 @@
 #ifndef PHYMATH_SANDBOX_TEXTBODY_H
 #define PHYMATH_SANDBOX_TEXTBODY_H
-#include "Body.h"
 #include <SFML/Graphics/Font.hpp>
-#include <SFML/Graphics/Text.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
 
 using namespace sf;
 
-class TextBody : public Text, public Body
+class LineBody : public RectangleShape
 {
+    float m_thickness;
 
 public:
-    TextBody(Font font);
-    void update() override;
-    void draw() override;
-    void handleEvent() override;
+    LineBody(const Vector2f &from, const Vector2f &to, float thickness);
+    void update(const Vector2f &from, const Vector2f &to);
+    void draw(RenderWindow &window) const;
+    void handleEvent() const;
 };
 
 #endif //PHYMATH_SANDBOX_TEXTBODY_H

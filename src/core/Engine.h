@@ -29,6 +29,7 @@ public:
     ~Engine() = default;
     void         run();
     static float randFloat(float min, float max);
+    static VertexArray setLine(Vector2f from, Vector2f to);
 
     static const string title;
     static const string fontPath;

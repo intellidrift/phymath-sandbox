@@ -1,14 +1,15 @@
 #ifndef PHYMATH_SANDBOX_WORLD_H
 #define PHYMATH_SANDBOX_WORLD_H
 
-#include "../physics/CircleBody.h"
-#include "../physics/TextField.h"
+#include "../entity/CircleBody.h"
+#include "../entity/TextField.h"
 #include <memory>
 #include <vector>
 
 class World
 {
     vector<unique_ptr<Text>>       m_texts;
+    VertexArray                    m_lines;
     vector<unique_ptr<CircleBody>> m_bodies;
 
     Vector2u  m_bounds;

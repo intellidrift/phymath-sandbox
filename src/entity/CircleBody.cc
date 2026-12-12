@@ -1,17 +1,18 @@
 #include "CircleBody.h"
 
+#include "LineBody.h"
 #include <complex>
-#include <iostream>
 
 using namespace std;
 
 CircleBody::CircleBody(
     const Vector2f &position, const Vector2f &velocity, const float radius, const float mass)
-    : m_line(RectangleShape({20, 20}))
+    : m_line(LineBody(position, {position.x + radius, position.y}, 4))
     , m_velocity(velocity)
     , m_acceleration({0.f, 0.f})
     , m_mass(mass)
     , m_invM(mass > 0 ? 1 / mass : 0)
+    , m_gravity({0, 9.8})
 {
     setPosition(position);
     setRadius(radius);
@@ -19,37 +20,34 @@ CircleBody::CircleBody(
     setFillColor(Color::Red);
 }
 
-void CircleBody::handleEvent(const optional<Event> &event) const
+bool CircleBody::contains(const Vector2f &point) const
 {
-    // cout << "handling event circle body" << endl;
+    const auto center = getPosition();
+    const float dx = point.x - center.x;
+    const float dy = point.y - center.y;
+    return dx * dx + dy * dy <= getRadius() * getRadius();
+}
+
+void CircleBody::handleEvent(const RenderWindow &window, const optional<Event> &event) const
+{
+
 }
 
 void CircleBody::update(const float dt)
 {
     m_velocity += m_acceleration * dt;
-    setPosition(getPosition() + getVelocity());
+    m_velocity += m_gravity * dt;
+    setPosition(getPosition() + m_velocity * dt);
+
+    m_line.update(getPosition(), {getPosition().x + getRadius(), getPosition().y}); // in Line
+
     m_acceleration = {};
 }
 
-RectangleShape CircleBody::createLine(
-    const Vector2f from, const Vector2f to, const float thickness)
+void CircleBody::draw(RenderWindow &window) const
 {
-    const Vector2f delta  = to - from;
-    const float    length = sqrt(delta.x * delta.x + delta.y * delta.y);
-
-    m_line.setSize({length, thickness});
-    m_line.setOrigin({0, thickness / 2.f});
-    m_line.setPosition(from);
-    m_line.setRotation(radians(atan2(delta.y, delta.x)));
-    m_line.setFillColor(Color::Blue);
-    return m_line;
-}
-void CircleBody::draw(RenderWindow &window)
-{
-    createLine(getPosition(), {getPosition().x + getRadius(), getPosition().y});
     window.draw(*this);
-    m_line.setPosition(getPosition());
-    window.draw(m_line);
+    m_line.draw(window);
 }
 
 Vector2f CircleBody::getVelocity() const

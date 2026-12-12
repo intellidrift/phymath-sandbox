@@ -18,10 +18,14 @@ set(PHYMATH_APP_SOURCES
         src/core/Engine.h
         src/core/World.cc
         src/core/World.h
-        src/physics/CircleBody.cc
-        src/physics/CircleBody.h
-        src/physics/TextField.cc
-        src/physics/TextField.h
+        src/entity/CircleBody.cc
+        src/entity/CircleBody.h
+        src/entity/TextField.cc
+        src/entity/TextField.h
+        src/entity/LineBody.cc
+        src/entity/LineBody.h
+        src/entity/Cannon.cc
+        src/entity/Cannon.h
 )
 
 add_executable(phymath_sandbox
