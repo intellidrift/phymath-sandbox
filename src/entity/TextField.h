@@ -22,7 +22,7 @@ public:
     ~TextField() = default;
 
     void handleEvent(const optional<Event> &event);
-    void update(float dt);
+    void update(float dt) const;
     void draw(RenderWindow &window) const;
     bool isSelected() const;
 };

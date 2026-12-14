@@ -27,8 +27,8 @@ class Engine final
 public:
     Engine();
     ~Engine() = default;
-    void         run();
-    static float randFloat(float min, float max);
+    void               run();
+    static float       randFloat(float min, float max);
     static VertexArray setLine(Vector2f from, Vector2f to);
 
     static const string title;

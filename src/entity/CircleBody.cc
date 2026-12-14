@@ -1,7 +1,7 @@
 #include "CircleBody.h"
 
 #include "LineBody.h"
-#include <complex>
+#include <iostream>
 
 using namespace std;
 
@@ -13,6 +13,8 @@ CircleBody::CircleBody(
     , m_mass(mass)
     , m_invM(mass > 0 ? 1 / mass : 0)
     , m_gravity({0, 9.8})
+    , m_angle(0)
+    , m_angularVelocity(20)
 {
     setPosition(position);
     setRadius(radius);
@@ -22,25 +24,28 @@ CircleBody::CircleBody(
 
 bool CircleBody::contains(const Vector2f &point) const
 {
-    const auto center = getPosition();
-    const float dx = point.x - center.x;
-    const float dy = point.y - center.y;
+    const auto  center = getPosition();
+    const float dx     = point.x - center.x;
+    const float dy     = point.y - center.y;
     return dx * dx + dy * dy <= getRadius() * getRadius();
 }
 
-void CircleBody::handleEvent(const RenderWindow &window, const optional<Event> &event) const
-{
-
-}
+void CircleBody::handleEvent(const RenderWindow &window, const optional<Event> &event) const {}
 
 void CircleBody::update(const float dt)
 {
-    m_velocity += m_acceleration * dt;
-    m_velocity += m_gravity * dt;
-    setPosition(getPosition() + m_velocity * dt);
-
     m_line.update(getPosition(), {getPosition().x + getRadius(), getPosition().y}); // in Line
 
+    m_velocity += m_acceleration * dt;
+    m_velocity += m_gravity * dt;
+    m_angle    += m_angularVelocity * dt;
+
+    setPosition(getPosition() + m_velocity * dt);
+    setRotation(radians(m_angle));
+    m_line.setPosition(getPosition() + m_velocity * dt);
+    m_line.setRotation(radians(m_angle));
+
+    cout << getRotation().asDegrees() << endl;
     m_acceleration = {};
 }
 

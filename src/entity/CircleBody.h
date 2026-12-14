@@ -27,7 +27,7 @@ public:
     void     setMass(float value);
     float    getInvM() const;
     void     setInvM(float value);
-    bool contains(const Vector2f &point) const;
+    bool     contains(const Vector2f &point) const;
 
     void draw(RenderWindow &window) const;
 
@@ -38,6 +38,8 @@ private:
     float    m_mass;
     float    m_invM;
     Vector2f m_gravity;
+    float    m_angle;
+    float    m_angularVelocity;
 };
 
 #endif //PHYMATH_SANDBOX_CIRCLEBODY_H

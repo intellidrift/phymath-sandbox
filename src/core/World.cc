@@ -13,7 +13,6 @@ World::World(const Vector2u &bounds)
     , m_textField(m_font)
     , m_cannon({30, 60})
 {
-
     // NOTE: хранить чиселки в файле. А потом загружать.
     CircleBody ball1({100, 100}, {300, 50}, 25);
     CircleBody ball2({200, 200}, {200, 400}, 20);
@@ -22,7 +21,6 @@ World::World(const Vector2u &bounds)
     m_bodies.push_back(make_unique<CircleBody>(ball1));
     m_bodies.push_back(make_unique<CircleBody>(ball2));
     m_bodies.push_back(make_unique<CircleBody>(ball3));
-
 }
 
 void World::handleEvent(const RenderWindow &window, const optional<Event> &event)
@@ -30,12 +28,12 @@ void World::handleEvent(const RenderWindow &window, const optional<Event> &event
     m_textField.handleEvent(event);
     if (event->getIf<Event::KeyPressed>()) {
         for (const auto &body : m_bodies) {
-            body->handleEvent(event);
+            body->handleEvent(window, event);
         }
     }
 }
 
-void World::update(const float dt)
+void World::update(const float dt) const
 {
     m_textField.update(dt);
     for (auto &body : m_bodies) {
@@ -47,7 +45,7 @@ void World::update(const float dt)
 void World::render(RenderWindow &window, const float dt)
 {
     const float dtFrequency = 1.f / dt;
-    const auto mousePos = window.mapPixelToCoords(Mouse::getPosition(window));
+    const auto  mousePos    = window.mapPixelToCoords(Mouse::getPosition(window));
 
     window.clear(Color(50, 50, 50));
 
@@ -121,11 +119,11 @@ void World::resolveCollision(CircleBody &a, CircleBody &b) const
     constexpr float restitution  = 0.5;
 
     // Аккумулируем с учетом упругости.
-    float j = -(restitution + 1.0f) * velAlongNormal;
-    j  /= (1.0 / a.getMass() + 1.0 / b.getMass());
+    float j                      = -(restitution + 1.0f) * velAlongNormal;
+    j                           /= (1.0 / a.getMass() + 1.0 / b.getMass());
 
     // Нормализуем...
-    const Vector2f impulse = j * normal;
+    const Vector2f impulse       = j * normal;
 
     a.setVelocity(a.getVelocity() - impulse / a.getMass());
     b.setVelocity(b.getVelocity() + impulse / b.getMass());

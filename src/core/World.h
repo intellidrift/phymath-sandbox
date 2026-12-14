@@ -24,11 +24,12 @@ public:
     ~World() = default;
 
     // TODO: Нужен свой класс для обработки сиего флака.
+    // void detectCollision();
     void resolveWindowBounds(CircleBody &body) const;
     void resolveCollision(CircleBody &a, CircleBody &b) const;
 
     void handleEvent(const RenderWindow &window, const optional<Event> &event);
-    void update(float dt);
+    void update(float dt) const;
     void render(RenderWindow &window, float dt);
     // Clocks
     // Mouse

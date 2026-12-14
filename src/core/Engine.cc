@@ -55,5 +55,3 @@ float Engine::randFloat(const float min, const float max)
 
     return dist(gen);
 }
-
-

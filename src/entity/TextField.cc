@@ -40,7 +40,7 @@ void TextField::handleEvent(const optional<Event> &event)
     }
 }
 
-void TextField::update(float dt)
+void TextField::update(float dt) const
 {
     // m_text.setString(m_textBuffer);
 }
